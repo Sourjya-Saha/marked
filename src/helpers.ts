@@ -343,9 +343,11 @@ function buildCloserRunIndex(src: string): CloserRunIndex {
   const closerRunStarts: { '*': number[]; _: number[] } = { '*': [], _: [] };
   const closerRunLengths: { '*': number[]; _: number[] } = { '*': [], _: [] };
   const len = src.length;
-  for (let i = 0; i < len; i++) {
+  let i = 0;
+  while (i < len) {
     const ch = src[i];
     if (ch !== '*' && ch !== '_') {
+      i++;
       continue;
     }
     // A leading run has no predecessor, same as one after a line break.
@@ -358,7 +360,7 @@ function buildCloserRunIndex(src: string): CloserRunIndex {
       closerRunStarts[ch].push(i);
       closerRunLengths[ch].push(j - i);
     }
-    i = j - 1;
+    i = j;
   }
   // Suffix sums of closing characters, so a lookup can report how many closing
   // delimiters lie at or after a given index in O(log n).
