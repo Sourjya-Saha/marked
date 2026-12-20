@@ -305,9 +305,11 @@ function scanLastPossibleEmStrongDelClosers(src: string): EmStrongDelCloserHintF
   const lastPossibleEmStrongCloserIndex: LastPossibleEmStrongCloserIndex = { '*': -1, _: -1 };
   let lastPossibleDelCloserIndex = -1;
   const len = src.length;
-  for (let i = 0; i < len; i++) {
+  let i = 0;
+  while (i < len) {
     const ch = src[i];
     if (ch !== '*' && ch !== '_' && ch !== '~') {
+      i++;
       continue;
     }
     // A leading run has no predecessor, same as one after a line break.
@@ -323,7 +325,7 @@ function scanLastPossibleEmStrongDelClosers(src: string): EmStrongDelCloserHintF
         lastPossibleEmStrongCloserIndex[ch] = i;
       }
     }
-    i = j - 1;
+    i = j;
   }
   return {
     maskedSrc: src,
